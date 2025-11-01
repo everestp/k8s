@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apache-deployment
+  namespace: apache
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apache
+  template:
+    metadata:
+      labels:            # <-- this is required to match the selector
+        app: apache
+    spec:
+      containers:
+      - name: apache
+        image: httpd:latest
+        ports:
+        - containerPort: 80
+        resources:
+          requests:       # <-- corrected: use 'requests' for guaranteed resources
+            cpu: 100m
+            memory: 128Mi
+          limits:         # <-- corrected typo from 'limtits' to 'limits'
+            cpu: 200m
+            memory: 256Mi
+

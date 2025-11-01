@@ -1,0 +1,20 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: apache-hpa
+  namespace: apache
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: apache-deployment
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:               # <-- corrected from 'resources' to 'resource'
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 5   # <-- usually 5% is too low; 50% is more typical
+
